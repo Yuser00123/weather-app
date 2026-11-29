@@ -84,3 +84,9 @@ form{
         transform: scale(0.95);
     }
 }
+
+img{
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: teal;
+}
