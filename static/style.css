@@ -8,6 +8,7 @@ body{
     justify-content: center;
     align-items: center;
     letter-spacing: .15em;
+    font-size: 25px;
 }
 
 .container{
