@@ -30,7 +30,11 @@ def weather():
         icon_code = data['weather'][0]['icon']
         icon_url = f'https://openweathermap.org/img/wn/{icon_code}.png'
         return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url)
-    
+    else:
+        data = response.json()
+        error_code = data['cod']
+        error_message = data['message']
+        return render_template('error.html', error_code=error_code, error_message=error_message)
 
 
 if __name__ == '__main__':
