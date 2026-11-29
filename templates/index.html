@@ -8,9 +8,20 @@
     <body>
         <h1><u><strong>WEATHER APP</strong></u></h1>
         <div class="container">
-            <input type="text" placeholder="Enter place">
-            <button>Search</button>
+            <form action="/weather" method="post">
+                <input type="text" placeholder="Enter place" name="city">
+                <button>Search</button>
+            </form>
             <div class="weather-info">
+                <h3 id="city-name">{{ city_name }}</h3>
+                <img src="{{ icon_url }}" alt="Weather-icon">
+                <ul>
+                    <li>Temperature: {{ temperature }}°C</li>
+                    <li>Feels like: {{ feels_like }}°C</li>
+                    <li>Weather: {{ description }}</li>
+                    <li>Humidity: {{ humidity }}%</li>
+                    <li>Wind speed: {{ wind_speed }} m/s</li>
+                </ul>
             </div>
         </div>
     </body>
