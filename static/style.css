@@ -45,9 +45,11 @@ button{
 }
 
 button:active{
-    background: linear-gradient(135deg, #d9ecc7, #07a3b2);
-    height: 47px;
-    width: 147px;
+    animation-name: btn;
+    animation-duration: 0.1s;
+    animation-iteration-count: 1;
+    animation-direction: alternate;
+    animation-timing-function: ease-in-out;
 }
 
 .weather-info{
@@ -62,4 +64,14 @@ button:active{
     background-color: green;
     border-radius: 10px;
     border: 2px solid black;
+}
+
+@keyframes btn{
+    from{
+        background: linear-gradient(135deg, #07a3b2, #d9ecc7);
+    }
+    to{
+        background: linear-gradient(135deg, #d9ecc7, #07a3b2);
+        transform: scale(0.95);
+    }
 }
