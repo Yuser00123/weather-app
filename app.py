@@ -56,13 +56,13 @@ def weather():
                 'temperature': 0.7,
             }
             try:
-                ai_response = requests.post(ai_ap_url, params=ai_params, headers=ai_headers)
+                ai_response = requests.post(ai_api_url, json=ai_params, headers=ai_headers)
                 if ai_response.status_code == 200:
                     ai_data = ai_response.json()
                     ai_message = ai_data['choices'][0]['message']['content']
                 else:
                     ai_message = "Sorry, our AI is very busy right now. Please try again later."
-            except requests.exceptions.RequestException as e:
+            except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
             return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message)
         else:
