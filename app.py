@@ -41,7 +41,7 @@ def weather():
             prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, and wind speed of {wind_speed} m/s. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
             ai_params = {
-                'model': 'openai/gpt-4o-mini',
+                'model': 'openrouter/free',
                 'messages': [
                     {
                         'role': 'system',
@@ -52,7 +52,7 @@ def weather():
                         'content': prompt
                     }
                 ],
-                'max_tokens': 100,
+                'max_tokens': 500,
                 'temperature': 0.7,
             }
             try:
