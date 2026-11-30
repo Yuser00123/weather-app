@@ -9,6 +9,7 @@
         <h1><u><strong>ERROR</strong></u></h1>
         <div class="container">
             <p>Error {{error_code }}: {{ error_message }}</p>
+            <button onclick="window.location.href=`{{ url_for('home') }}`">Go back</button>
         </div>
     </body>
 </html>
