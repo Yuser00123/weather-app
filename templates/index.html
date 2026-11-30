@@ -12,7 +12,7 @@
                 <input type="text" placeholder="Enter place" name="city">
                 <button>Search</button>
             </form>
-            {% if city_name %}
+            {% if True %}
             <div class="weather-info">
                 <h3 id="city-name">{{ city_name }}</h3>
                 <img src="{{ icon_url }}" alt="Weather-icon">
@@ -23,6 +23,9 @@
                     <li>Humidity:      {{ humidity }}%</li>
                     <li>Wind speed:    {{ wind_speed }} m/s</li>
                 </ul>
+            </div>
+            <div class="ai-message">
+                <p>"{{ ai_message }}"</p>
             </div>
             {% endif %}
         </div>

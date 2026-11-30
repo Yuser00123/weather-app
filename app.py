@@ -4,7 +4,9 @@ import os
 
 app = Flask(__name__)
 WEATHER_API_KEY = os.environ.get('WEATHER_API_KEY')
+AI_API_KEY = os.environ.get('AI_API_KEY')
 url = "http://api.openweathermap.org/data/2.5/weather"
+ai_api_url = "https://ai.hackclub.com/proxy/v1/chat/completions"
 @app.route('/')
 def home():
     return render_template('index.html')
@@ -18,24 +20,58 @@ def weather():
         'units': 'metric'
     }
 
-    response = requests.get(url, params=params)
-    if response.status_code == 200:
-        data = response.json()
-        city_name = data['name']
-        temperature = data['main']['temp']
-        feels_like = data['main']['feels_like']
-        description = data['weather'][0]['description']
-        humidity = data['main']['humidity']
-        wind_speed = data['wind']['speed']
-        icon_code = data['weather'][0]['icon']
-        icon_url = f'https://openweathermap.org/img/wn/{icon_code}.png'
-        return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url)
-    else:
-        data = response.json()
-        error_code = data['cod']
-        error_message = data['message']
-        return render_template('error.html', error_code=error_code, error_message=error_message)
+    ai_headers = {
+        'Authorization': f'Bearer {AI_API_KEY}',
+        'Content-Type': 'application/json'
+    }
 
+    try:
+        response = requests.get(url, params=params)
+        if response.status_code == 200:
+            data = response.json()
+            city_name = data['name']
+            temperature = data['main']['temp']
+            feels_like = data['main']['feels_like']
+            description = data['weather'][0]['description']
+            humidity = data['main']['humidity']
+            wind_speed = data['wind']['speed']
+            icon_code = data['weather'][0]['icon']
+            icon_url = f'https://openweathermap.org/img/wn/{icon_code}.png'
+
+            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, and wind speed of {wind_speed} m/s. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
+
+            ai_params = {
+                'model': 'openai/gpt-4o-mini',
+                'messages': [
+                    {
+                        'role': 'system',
+                        'content': 'You are a helpful adviser. Answer in brief and concise manner. Please always answer in plain english text. Do not use markdown or any other formatting.'
+                    },
+                    {
+                        'role': 'user',
+                        'content': prompt
+                    }
+                ],
+                'max_tokens': 100,
+                'temperature': 0.7,
+            }
+            try:
+                ai_response = requests.post(ai_ap_url, params=ai_params, headers=ai_headers)
+                if ai_response.status_code == 200:
+                    ai_data = ai_response.json()
+                    ai_message = ai_data['choices'][0]['message']['content']
+                else:
+                    ai_message = "Sorry, our AI is very busy right now. Please try again later."
+            except requests.exceptions.RequestException as e:
+                ai_message = "Sorry, our AI is very busy right now. Please try again later."
+            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message)
+        else:
+            data = response.json()
+            error_code = data['cod']
+            error_message = data['message']
+            return render_template('error.html', error_code=error_code, error_message=error_message)
+    except requests.exceptions.RequestException as e:
+        return render_template('error.html', error_code='Request error', error_message=str(e))
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -8,7 +8,7 @@ body{
     justify-content: center;
     align-items: center;
     letter-spacing: .15em;
-    font-size: 20px;
+    font-size: 16px;
 }
 
 .container{
@@ -103,4 +103,16 @@ img{
     animation-iteration-count: infinite;
     animation-direction: alternate;
     animation-timing-function: ease-in-out;
+}
+
+.ai-message{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 400px;
+    height: auto;
+    padding: 10px;
+    background-color: #ffe070;
+    border: 2px solid black;
+    border-radius: 10px;
 }
