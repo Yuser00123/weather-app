@@ -45,7 +45,7 @@ def weather():
                 'messages': [
                     {
                         'role': 'system',
-                        'content': 'You are a helpful adviser. Answer in brief and concise manner. Please always answer in plain english text. Do not use markdown or any other formatting.'
+                        'content': 'You are a helpful adviser. Answer in brief and concise manner. Please always answer in plain english text. Do not use markdown or any other formatting. Answer in not more than 65 words.'
                     },
                     {
                         'role': 'user',
