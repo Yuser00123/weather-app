@@ -6,7 +6,7 @@ app = Flask(__name__)
 WEATHER_API_KEY = os.environ.get('WEATHER_API_KEY')
 AI_API_KEY = os.environ.get('AI_API_KEY')
 url = "http://api.openweathermap.org/data/2.5/weather"
-ai_api_url = "https://ai.hackclub.com/proxy/v1/chat/completions"
+ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
 @app.route('/')
 def home():
     return render_template('index.html')
