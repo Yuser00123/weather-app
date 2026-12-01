@@ -2,7 +2,7 @@
 <html>
     <head>
         <title>Weather App</title>
-        <link rel="stylesheet" href="static/style.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
         <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
     </head>
     <body>
@@ -12,7 +12,7 @@
                 <input type="text" placeholder="Enter place" name="city">
                 <button>Search</button>
             </form>
-            {% if True %}
+            {% if city_name %}
             <div class="weather-info">
                 <h3 id="city-name">{{ city_name }}</h3>
                 <img src="{{ icon_url }}" alt="Weather-icon">
