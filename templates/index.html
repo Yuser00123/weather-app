@@ -28,6 +28,19 @@
                 <p>"{{ ai_message }}"</p>
             </div>
             {% endif %}
+            <div id="loading" hidden>
+                <p>Loading...</p>
+                <div class="spinner">
+                </div>
+            </div>
         </div>
+        <script>
+            const form = document.querySelector('form');
+            const loading = document.getElementById('loading');
+            
+            form.addEventListener('submit', () => {
+                loading.hidden = false;
+            });
+        </script>
     </body>
 </html>
