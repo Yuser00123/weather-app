@@ -3,10 +3,17 @@ import requests
 import os
 
 app = Flask(__name__)
+
 WEATHER_API_KEY = os.environ.get('WEATHER_API_KEY')
 AI_API_KEY = os.environ.get('AI_API_KEY')
+
+air_conditions = ['Good', 'Fair', 'Moderate', 'Poor', 'Very Poor']
+
 url = "http://api.openweathermap.org/data/2.5/weather"
 ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
+geocode_url = "https://api.openweathermap.org/geo/1.0/direct"
+aqi_url = "https://api.openweathermap.org/data/2.5/air_pollution"
+
 @app.route('/')
 def home():
     return render_template('index.html')
@@ -25,6 +32,12 @@ def weather():
         'Content-Type': 'application/json'
     }
 
+    geo_params = {
+        'q': city,
+        'limit': 1,
+        'appid': WEATHER_API_KEY
+    }
+
     try:
         response = requests.get(url, params=params)
         if response.status_code == 200:
@@ -37,8 +50,22 @@ def weather():
             wind_speed = data['wind']['speed']
             icon_code = data['weather'][0]['icon']
             icon_url = f'https://openweathermap.org/img/wn/{icon_code}.png'
+            geo_response = requests.get(geocode_url, params=geo_params)
+            if geo_response.status_code == 200:
+                geo_data = geo_response.json()
+                lat = geo_data[0]['lat']
+                lon = geo_data[0]['lon']
+            else:
+                lat = None
+                lon = None
 
             prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, and wind speed of {wind_speed} m/s. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
+            
+            aqi_params = {
+                'lat': lat,
+                'lon': lon,
+                'appid': WEATHER_API_KEY
+            }
 
             ai_params = {
                 'model': 'openrouter/free',
@@ -64,7 +91,17 @@ def weather():
                     ai_message = "Sorry, our AI is very busy right now. Please try again later."
             except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
-            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message)
+            
+            try:
+                aqi_response = requests.get(aqi_url, aqi_params)
+                if aqi_response.status_code == 200:
+                    aqi_data = aqi_response.json()
+                    aqi_value =  int(aqi_data['list'][0]['main']['aqi'])
+                    aqi_condition = air_conditions[aqi_value - 1]
+                else:
+                    aqi_condition = "Unavailable"
+
+            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition)
         else:
             data = response.json()
             error_code = data['cod']
