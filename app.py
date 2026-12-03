@@ -58,14 +58,25 @@ def weather():
             else:
                 lat = None
                 lon = None
-
-            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, and wind speed of {wind_speed} m/s. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
             
             aqi_params = {
                 'lat': lat,
                 'lon': lon,
                 'appid': WEATHER_API_KEY
             }
+
+            try:
+                aqi_response = requests.get(aqi_url, aqi_params)
+                if aqi_response.status_code == 200:
+                    aqi_data = aqi_response.json()
+                    aqi_value =  int(aqi_data['list'][0]['main']['aqi'])
+                    aqi_condition = air_conditions[aqi_value - 1]
+                else:
+                    aqi_condition = "Unavailable"
+            except Exception:
+                aqi_condition = "Unavailable"
+
+            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, and wind speed of {wind_speed} m/s. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
             ai_params = {
                 'model': 'openrouter/free',
@@ -91,17 +102,6 @@ def weather():
                     ai_message = "Sorry, our AI is very busy right now. Please try again later."
             except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
-            
-            try:
-                aqi_response = requests.get(aqi_url, aqi_params)
-                if aqi_response.status_code == 200:
-                    aqi_data = aqi_response.json()
-                    aqi_value =  int(aqi_data['list'][0]['main']['aqi'])
-                    aqi_condition = air_conditions[aqi_value - 1]
-                else:
-                    aqi_condition = "Unavailable"
-            except Exception:
-                aqi_condition = "Unavailable"
 
             return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition)
         else:
