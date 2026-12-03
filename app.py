@@ -100,6 +100,8 @@ def weather():
                     aqi_condition = air_conditions[aqi_value - 1]
                 else:
                     aqi_condition = "Unavailable"
+            except Exception:
+                aqi_condition = "Unavailable"
 
             return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition)
         else:
