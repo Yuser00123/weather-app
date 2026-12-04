@@ -8,6 +8,7 @@ WEATHER_API_KEY = os.environ.get('WEATHER_API_KEY')
 AI_API_KEY = os.environ.get('AI_API_KEY')
 
 air_conditions = ['Good', 'Fair', 'Moderate', 'Poor', 'Very Poor']
+color = ['green', 'lime', 'yellow', 'orange', 'red']
 
 url = "http://api.openweathermap.org/data/2.5/weather"
 ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
@@ -78,10 +79,13 @@ def weather():
                     aqi_data = aqi_response.json()
                     aqi_value =  int(aqi_data['list'][0]['main']['aqi'])
                     aqi_condition = air_conditions[aqi_value - 1]
+                    aqi_color = color[aqi_value - 1]
                 else:
                     aqi_condition = "Unavailable"
+                    aqi_color = "black"
             except Exception:
                 aqi_condition = "Unavailable"
+                aqi_color = "black"
 
             prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
@@ -110,7 +114,7 @@ def weather():
             except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
 
-            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like)
+            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color)
         else:
             data = response.json()
             error_code = data['cod']

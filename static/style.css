@@ -156,3 +156,27 @@ img{
         transform: rotate(360deg);
     }
 }
+
+.green{
+    color: #22c55e;
+}
+
+.lime{
+    color: #84cc16;
+}
+
+.yellow{
+    color: #eab308;
+}
+
+.orange{
+    color: #f97316;
+}
+
+.red{
+    color: #ef4444;
+}
+
+.black{
+    color: #000000;
+}
