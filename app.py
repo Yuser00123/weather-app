@@ -1,6 +1,7 @@
 from flask import Flask, request, render_template
 import requests
 import os
+import pycountry
 
 app = Flask(__name__)
 
@@ -56,6 +57,8 @@ def weather():
             icon_url = f'https://openweathermap.org/img/wn/{icon_code}.png'
             pressure = data['main']['pressure']
             visibility = data['visibility']
+            country_code = data['sys']['country']
+            country_name = pycountry.countries.get(alpha_2=country_code).name
             f_temp = c_to_f(temperature)
             f_feels_like = c_to_f(feels_like)
             geo_response = requests.get(geocode_url, params=geo_params)
@@ -114,7 +117,7 @@ def weather():
             except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
 
-            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color)
+            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color, country=country_name)
         else:
             data = response.json()
             error_code = data['cod']

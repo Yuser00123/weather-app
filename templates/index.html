@@ -14,7 +14,7 @@
             </form>
             {% if city_name %}
             <div class="weather-info">
-                <h3 id="city-name">{{ city_name }}</h3>
+                <h3 id="city-name">{{ city_name }}, {{ country }}</h3>
                 <img src="{{ icon_url }}" alt="Weather-icon">
                 <ul>
                     <li>Temperature:   {{ temperature }}°C/ {{ f_temp }} F</li>
