@@ -27,7 +27,7 @@ def home():
     return render_template('index.html', background='default')
 
 def c_to_f(celcius):
-    return ((celcius * 9/5) + 32).round(2)
+    return round((celcius * 9/5) + 32, 2)
 
 def forecast_data_process(list, start, stop, temp_min, temp_max):
     temp_min.clear()
