@@ -23,6 +23,20 @@ def home():
 def c_to_f(celcius):
     return (celcius * 9/5) + 32
 
+def forecast_data_process(list, start, stop, temp_min, temp_max):
+    temp_min.clear()
+    temp_max.clear()
+    for i in range(start, stop):
+        temp_min.append(round(list[i]['main']['temp_min']))
+        temp_max.append(round(list[i]['main']['temp_max']))
+
+    data = {
+        'temp_min': min(temp_min),
+        'temp_max': max(temp_max)
+    }
+    return data
+
+
 @app.route('/weather', methods=['POST'])
 def weather():
     city = request.form['city']
@@ -89,6 +103,25 @@ def weather():
             except Exception:
                 aqi_condition = "Unavailable"
                 aqi_color = "black"
+
+            forecast_url = f"https://api.openweathermap.org/data/2.5/forecast?lat={lat}&lon={lon}&units=metric&appid={WEATHER_API_KEY}"
+            
+            temp_min1 = []
+            temp_max1 = []
+
+            try:
+                forecast_response = requests.get(forecast_url)
+                if forecast_response.status_code == 200:
+                    forecast_data = forecast_response.json()
+                    forecast_list = forecast_data['list']
+                    temp_day1 = forecast_data_process(forecast_list, 0, 7, temp_min1, temp_max1)
+                    temp_day2 = forecast_data_process(forecast_list, 7, 15, temp_min1, temp_max1)
+                    temp_day3 = forecast_data_process(forecast_list, 15, 23, temp_min1, temp_max1)
+                    temp_day4 = forecast_data_process(forecast_list, 23, 31, temp_min1, temp_max1)
+                    temp_day5 = forecast_data_process(forecast_list, 31, 39, temp_min1, temp_max1)
+                    
+
+        
 
             prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
