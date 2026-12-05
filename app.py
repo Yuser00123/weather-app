@@ -127,7 +127,7 @@ def weather():
                     temp_day2 = forecast_data_process(forecast_list, 9, 17, temp_min1, temp_max1)
                     temp_day3 = forecast_data_process(forecast_list, 17, 25, temp_min1, temp_max1)
                     temp_day4 = forecast_data_process(forecast_list, 25, 33, temp_min1, temp_max1)
-                    temp_day5 = forecast_data_process(forecast_list, 33, 41, temp_min1, temp_max1)
+                    temp_day5 = forecast_data_process(forecast_list, 33, 40, temp_min1, temp_max1)
                 else:
                     temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = unavailable
             except Exception:
