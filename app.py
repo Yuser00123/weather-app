@@ -123,9 +123,8 @@ def weather():
                     temp_day5 = forecast_data_process(forecast_list, 31, 39, temp_min1, temp_max1)
                 else:
                     temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = False
-                    
-
-        
+            except Exception:
+                temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = False
 
             prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
