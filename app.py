@@ -11,6 +11,12 @@ AI_API_KEY = os.environ.get('AI_API_KEY')
 air_conditions = ['Good', 'Fair', 'Moderate', 'Poor', 'Very Poor']
 color = ['green', 'lime', 'yellow', 'orange', 'red']
 
+unavailable = {
+    temp_min: False
+    temp_max: False
+    date: False
+}
+
 url = "http://api.openweathermap.org/data/2.5/weather"
 ai_api_url = "https://openrouter.ai/api/v1/chat/completions"
 geocode_url = "https://api.openweathermap.org/geo/1.0/direct"
@@ -26,7 +32,7 @@ def c_to_f(celcius):
 def forecast_data_process(list, start, stop, temp_min, temp_max):
     temp_min.clear()
     temp_max.clear()
-    date = list[(start+stop)/2]['dt_txt'].split()[0]
+    date = list[int((start+stop)/2)]['dt_txt'].split()[0]
     for i in range(start, stop):
         temp_min.append(round(list[i]['main']['temp_min']))
         temp_max.append(round(list[i]['main']['temp_max']))
@@ -122,9 +128,9 @@ def weather():
                     temp_day4 = forecast_data_process(forecast_list, 23, 31, temp_min1, temp_max1)
                     temp_day5 = forecast_data_process(forecast_list, 31, 39, temp_min1, temp_max1)
                 else:
-                    temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = False
+                    temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = unavailable
             except Exception:
-                temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = False
+                temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = unavailable
 
             prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
