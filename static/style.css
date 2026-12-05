@@ -180,3 +180,16 @@ img{
 .black{
     color: #000000;
 }
+
+.forecast{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    width: 450px;
+    padding: 8px;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: #b8fff3;
+}

@@ -35,6 +35,18 @@
             <div class="ai-message">
                 <p>"{{ ai_message }}"</p>
             </div>
+            {% if temp_day1 and temp_day2 and temp_day3 and temp_day4 and temp_day5 %}
+            <div class="forecast">
+                <h3>5 Day Forecast</h3>
+                <ul>
+                    <li>{{ date1 }} : {{ temp_day1_min }}°C / {{ temp_day1_max }}°C</li>
+                    <li>{{ date2 }} : {{ temp_day2_min }}°C / {{ temp_day2_max }}°C</li>
+                    <li>{{ date3 }} : {{ temp_day3_min }}°C / {{ temp_day3_max }}°C</li>
+                    <li>{{ date4 }} : {{ temp_day4_min }}°C / {{ temp_day4_max }}°C</li>
+                    <li>{{ date5 }} : {{ temp_day5_min }}°C / {{ temp_day5_max }}°C</li>
+                </ul>
+            </div>
+            {% endif %}
             {% endif %}
         </div>
         <script>
