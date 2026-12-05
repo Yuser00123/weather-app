@@ -2,7 +2,6 @@
 
 body{
     font-family: 'Climate Crisis', system-ui;
-    background-image: url('https://cdn.hackclub.com/01a220f6-9851-7876-9473-631393d855cd/__c6jPIPOHJqbzUgKfOrnLmOaiybfJzdXsQ470WGBto.png');
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -192,4 +191,69 @@ img{
     border: 2px solid black;
     border-radius: 10px;
     background-color: #b8fff3;
+    font-size: medium;
+}
+
+.default{
+    background-image: url('https://cdn.hackclub.com/01a220f6-9851-7876-9473-631393d855cd/__c6jPIPOHJqbzUgKfOrnLmOaiybfJzdXsQ470WGBto.png')
+}
+
+.thunderstorm{
+    background: linear-gradient(180deg, #050811 0%, #111c33 55%, #37475e 100%);
+}
+
+.drizzle{
+    background: linear-gradient(180deg, #98aba8 0%, #4e6768 55%, #17282a 100%);
+}
+
+.rain{
+    background: linear-gradient(180deg, #23394d 0%, #3f5e78 55%, #7393ab 100%);
+}
+
+.snow{
+    background: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 45%, #ffffff 100%);
+}
+
+.mist{
+    background: linear-gradient(180deg, #E6E8E6 0%, #C2C9C8 60%, #7D8A8C 100%);
+}
+
+.smoke{
+    background: linear-gradient(180deg, #5c4938 0%, #b87d4b 55%, #d4a373 100%);
+}
+
+.haze{
+    background: linear-gradient(180deg, #c4cdd4 0%, #ddd3c3 55%, #c2a887 100%);
+}
+
+.dust{
+    background: linear-gradient(180deg, #B5BDC2 0%, #D6C3A5 50%, #B88B58 100%);
+}
+
+.fog{
+    background: linear-gradient(180deg, #EEF1F2 0%, #CFD6D9 60%, #6D7B78 100%);
+}
+
+.sand{
+    background: linear-gradient(135deg, #ead7b7 0%, #c68b49 50%, #5c3a1e 100%);
+}
+
+.ash{
+    background: linear-gradient(180deg, #9da3a8 0%, #4f5357 55%, #17181a 100%);
+}
+
+.squall{
+    background: linear-gradient(135deg, #7d8e95 0%, #364b59 50%, #15222b 100%);
+}
+
+.tornado{
+    background: linear-gradient(180deg, #181C20 0%, #4D565E 55%, #C7BFA8 100%);
+}
+
+.clear{
+    background: linear-gradient(180deg, #0284C7 0%, #38BDF8 55%, #E0F2FE 100%);
+}
+
+.clouds{
+    background: linear-gradient(180deg, #475569 0%, #94a3b8 55%, #cbd5e1 100%);
 }
