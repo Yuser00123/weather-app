@@ -12,9 +12,9 @@ air_conditions = ['Good', 'Fair', 'Moderate', 'Poor', 'Very Poor']
 color = ['green', 'lime', 'yellow', 'orange', 'red']
 
 unavailable = {
-    temp_min: None,
-    temp_max: None,
-    date: None
+    'temp_min': None,
+    'temp_max': None,
+    'date': None
 }
 
 url = "http://api.openweathermap.org/data/2.5/weather"
