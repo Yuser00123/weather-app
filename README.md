@@ -42,4 +42,4 @@ then open http://127.0.0.1:5000/ or http://localhost:5000/ on your browser.
 For demo [click here!](https://weather-app-flame-mu.vercel.app/)
 
 ## WORKING
-![sr](https://cdn.hackclub.com/01a24b39-f771-78ee-9322-c8feb008dbe5/chennai-search-trimmed.webp)
+![sr](https://cdn.hackclub.com/01a24b52-36f7-79a6-bffd-14ecbfcab7ce/chennai-demo.webp)
