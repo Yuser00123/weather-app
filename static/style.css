@@ -269,7 +269,7 @@ img{
         opacity: 0;
     }
     to{
-        transform: scale(1) rotate(717.5deg);
+        transform: scale(1) rotate(360);
         opacity: 1;
     }
 }
