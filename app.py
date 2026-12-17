@@ -139,12 +139,13 @@ def weather():
                     temp_day3 = forecast_data_process(forecast_list, 17, 25, temp_min1, temp_max1)
                     temp_day4 = forecast_data_process(forecast_list, 25, 33, temp_min1, temp_max1)
                     temp_day5 = forecast_data_process(forecast_list, 33, 40, temp_min1, temp_max1)
+                    chance_of_rain = float(forecast_data['list'][0]['pop']) * 100
                 else:
                     temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = unavailable
             except Exception:
                 temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = unavailable
 
-            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa, and uv index is {uv_index}. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
+            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa, and uv index is {uv_index}, chances of rain are {chance_of_rain}%. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
             ai_params = {
                 'model': 'openrouter/free',
@@ -171,7 +172,7 @@ def weather():
             except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
 
-            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color, country=country_name, temp_day1_min=temp_day1['temp_min'], temp_day1_max=temp_day1['temp_max'], date1=temp_day1['date'], temp_day2_min=temp_day2['temp_min'], temp_day2_max=temp_day2['temp_max'], date2=temp_day2['date'], temp_day3_min=temp_day3['temp_min'], temp_day3_max=temp_day3['temp_max'], date3=temp_day3['date'], temp_day4_min=temp_day4['temp_min'], temp_day4_max=temp_day4['temp_max'], date4=temp_day4['date'], temp_day5_min=temp_day5['temp_min'], temp_day5_max=temp_day5['temp_max'], date5=temp_day5['date'], background=bg.lower(), uv_index=uv_index)
+            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color, country=country_name, temp_day1_min=temp_day1['temp_min'], temp_day1_max=temp_day1['temp_max'], date1=temp_day1['date'], temp_day2_min=temp_day2['temp_min'], temp_day2_max=temp_day2['temp_max'], date2=temp_day2['date'], temp_day3_min=temp_day3['temp_min'], temp_day3_max=temp_day3['temp_max'], date3=temp_day3['date'], temp_day4_min=temp_day4['temp_min'], temp_day4_max=temp_day4['temp_max'], date4=temp_day4['date'], temp_day5_min=temp_day5['temp_min'], temp_day5_max=temp_day5['temp_max'], date5=temp_day5['date'], background=bg.lower(), uv_index=uv_index, cor=chance_of_rain)
         else:
             data = response.json()
             error_code = data['cod']
