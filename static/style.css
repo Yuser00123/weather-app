@@ -288,3 +288,7 @@ img{
         transform: translate(0, 5px);
     }
 }
+
+#home-btn{
+    width: auto;
+}
