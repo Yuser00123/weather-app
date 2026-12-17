@@ -11,7 +11,7 @@ First clone the repoby running
 ```
 git clone https://github.com/Yuser00123/weather-app
 ```
-Then go to the repo folder y running
+Then go to the repo folder by running
 ```
 cd weather-app
 ```
@@ -33,10 +33,12 @@ then open http://127.0.0.1:5000/ or http://localhost:5000/ on your browser.
 
 ## FEATURES
 - Can show current weather
-- Gives a good ai suggestion on what to do that day
+- It shows data like current temperature, feels like temperature, humidty, pressure, visibility, uv index, chances or rain, wind speed and air quality
+- Gives a good ai suggestion on what to do and what not to do on that day
 - Can show 5-day weather forecast
 - Changes background color according to weather
 - It has good error handling
+-It has smooth animations
 
 ## DEMO LINK
 For demo [click here!](https://weather-app-flame-mu.vercel.app/)
