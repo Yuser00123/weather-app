@@ -144,7 +144,7 @@ def weather():
             except Exception:
                 temp_day1 = temp_day2 = temp_day3 = temp_day4 = temp_day5 = unavailable
 
-            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
+            prompt = f"The current weather in {city_name} is {description} with temperature of {temperature}°C, humidity of {humidity}%, wind speed of {wind_speed} m/s, visibility is {visibility} m, and pressure is {pressure} hPa, and uv index is {uv_index}. The air quality is {aqi_condition}. Please provide a brief suggestion or recommendation for this type of weather or activities I can do."
 
             ai_params = {
                 'model': 'openrouter/free',
