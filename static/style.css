@@ -48,6 +48,12 @@ button{
     font-size: 25px;
     font-family: 'Climate Crisis', system-ui;
     background: linear-gradient(135deg, #07a3b2, #d9ecc7);
+    margin: 15px;
+    animation-name: updown;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
 }
 
 button:active{
@@ -265,11 +271,20 @@ img{
 
 @keyframes initial-animation{
     from{
-        transform: scale(0) rotate(0);
+        transform: scale(0);
         opacity: 0;
     }
     to{
-        transform: scale(1) rotate(360);
+        transform: scale(1);
         opacity: 1;
+    }
+}
+
+@keyframes updown{
+    from{
+        transform: translate(0, 0);
+    }
+    to{
+        transform: translate(0, 5px);
     }
 }
