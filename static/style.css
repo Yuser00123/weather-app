@@ -23,9 +23,9 @@ body{
     border: 5px solid black;
     gap: 10px;
     animation-name: initial-animation;
-    animation-duration: 2s;
+    animation-duration: 1.5s;
     animation-iteration-count: 1;
-    animation-timing-function: ease-in;
+    animation-timing-function: ease-in-out;
     animation-fill-mode: forwards;
 }
 
@@ -265,11 +265,11 @@ img{
 
 @keyframes initial-animation{
     from{
-        transform: scale(0) rotate(2.5deg);
+        transform: scale(0) rotate(0);
         opacity: 0;
     }
     to{
-        transform: scale(1) rotate(-2.5deg);
+        transform: scale(1) rotate(2157.5deg);
         opacity: 1;
     }
 }
