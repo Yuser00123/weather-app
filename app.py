@@ -93,6 +93,17 @@ def weather():
                 lat = None
                 lon = None
             
+            uv_url = f"https://currentuvindex.com/api/v1/uvi?latitude={lat}&longitude={lon}"
+            try:
+                uv_response = requests.get(uv_url)
+                if uv_response.status_code == 200:
+                    uv_data = uv_response.json()
+                    uv_index = uv_data['now']['uvi']
+                else:
+                    uv_index = "Not available"
+            except Exception:
+                uv_index = "Not available"
+
             aqi_params = {
                 'lat': lat,
                 'lon': lon,
@@ -160,7 +171,7 @@ def weather():
             except Exception:
                 ai_message = "Sorry, our AI is very busy right now. Please try again later."
 
-            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color, country=country_name, temp_day1_min=temp_day1['temp_min'], temp_day1_max=temp_day1['temp_max'], date1=temp_day1['date'], temp_day2_min=temp_day2['temp_min'], temp_day2_max=temp_day2['temp_max'], date2=temp_day2['date'], temp_day3_min=temp_day3['temp_min'], temp_day3_max=temp_day3['temp_max'], date3=temp_day3['date'], temp_day4_min=temp_day4['temp_min'], temp_day4_max=temp_day4['temp_max'], date4=temp_day4['date'], temp_day5_min=temp_day5['temp_min'], temp_day5_max=temp_day5['temp_max'], date5=temp_day5['date'], background=bg.lower())
+            return render_template('index.html', city_name=city_name, temperature=temperature, feels_like=feels_like, description=description, humidity=humidity, wind_speed=wind_speed, icon_url=icon_url, ai_message=ai_message, aqi_condition=aqi_condition, pressure=pressure, visibility=visibility, f_temp=f_temp, f_feels_like=f_feels_like, aqi_color=aqi_color, country=country_name, temp_day1_min=temp_day1['temp_min'], temp_day1_max=temp_day1['temp_max'], date1=temp_day1['date'], temp_day2_min=temp_day2['temp_min'], temp_day2_max=temp_day2['temp_max'], date2=temp_day2['date'], temp_day3_min=temp_day3['temp_min'], temp_day3_max=temp_day3['temp_max'], date3=temp_day3['date'], temp_day4_min=temp_day4['temp_min'], temp_day4_max=temp_day4['temp_max'], date4=temp_day4['date'], temp_day5_min=temp_day5['temp_min'], temp_day5_max=temp_day5['temp_max'], date5=temp_day5['date'], background=bg.lower(), uv_index=uv_index)
         else:
             data = response.json()
             error_code = data['cod']
