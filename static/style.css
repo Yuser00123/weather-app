@@ -22,6 +22,11 @@ body{
     padding: 20px;
     border: 5px solid black;
     gap: 10px;
+    animation-name: initial;
+    animation-duration: 2s;
+    animation-iteration-count: 1;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
 }
 
 input{
@@ -256,4 +261,15 @@ img{
 
 .clouds{
     background: linear-gradient(180deg, #475569 0%, #94a3b8 55%, #cbd5e1 100%);
+}
+
+@keyframes initial{
+    from{
+        transform: scale(0) rotate(2.5deg);
+        opacity: 0;
+    }
+    to{
+        transform: scale(1) rotate(-2.5deg);
+        opacity: 1;
+    }
 }
